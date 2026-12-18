@@ -1,0 +1,27 @@
+-- Seed: 24 original worm skins (visuals are generated procedurally in the client; ids must match SkinCatalog.cs)
+insert into public.worm_skins (id,name,image_url,price,rarity,is_available) values
+('skin_01','Lime Zest',null,0,'common',true),
+('skin_02','Sunset',null,0,'common',true),
+('skin_03','Ocean',null,0,'common',true),
+('skin_04','Berry',null,150,'common',true),
+('skin_05','Midnight',null,150,'common',true),
+('skin_06','Cotton Candy',null,150,'common',true),
+('skin_07','Tiger',null,150,'common',true),
+('skin_08','Mint Stripe',null,150,'common',true),
+('skin_09','Polka Pop',null,300,'rare',true),
+('skin_10','Volcano',null,300,'rare',true),
+('skin_11','Aurora',null,300,'rare',true),
+('skin_12','Bubblegum',null,300,'rare',true),
+('skin_13','Forest',null,300,'rare',true),
+('skin_14','Gold Rush',null,300,'rare',true),
+('skin_15','Neon Pulse',null,800,'epic',true),
+('skin_16','Ice',null,800,'epic',true),
+('skin_17','Candy Cane',null,800,'epic',true),
+('skin_18','Galaxy',null,800,'epic',true),
+('skin_19','Lava',null,800,'epic',true),
+('skin_20','Rainbow',null,800,'epic',true),
+('skin_21','Shadow',null,2000,'legendary',true),
+('skin_22','Sakura',null,2000,'legendary',true),
+('skin_23','Toxic',null,2000,'legendary',true),
+('skin_24','Royal',null,2000,'legendary',true)
+on conflict (id) do nothing;

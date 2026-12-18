@@ -1,0 +1,42 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - name: Edge function unit tests
+        run: deno test --allow-env --allow-net Supabase/functions/_shared/
+      - name: Type-check edge functions
+        run: for f in profile matchmaking rewards shop leaderboard; do deno check Supabase/functions/$f/index.ts; done
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Validate migrations (applies them to a local Supabase stack)
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,storage-api,inbucket
+      - name: SQL / RLS tests
+        run: |
+          DB_URL=$(supabase status -o env | grep '^DB_URL' | cut -d'"' -f2)
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f Tests/sql/rls_tests.sql
+  unity-editmode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: UnityProject/Library
+          key: Library-test-${{ hashFiles('UnityProject/Packages/manifest.json', 'UnityProject/ProjectSettings/ProjectVersion.txt') }}
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: UnityProject
+          unityVersion: auto
+          testMode: EditMode
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: unity-test-results, path: artifacts }

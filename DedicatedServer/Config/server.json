@@ -1,0 +1,13 @@
+{
+  "port": 7777,
+  "arenaWidth": 160,
+  "arenaHeight": 160,
+  "foodCount": 650,
+  "matchSeconds": 300,
+  "intermissionSeconds": 12,
+  "countdownSeconds": 5,
+  "autoStartSeconds": 15,
+  "maxRooms": 20,
+  "reconnectGraceSeconds": 15,
+  "backendTimeoutSeconds": 10
+}

@@ -1,0 +1,7 @@
+{
+  "name": "WormArena.Editor",
+  "rootNamespace": "WormArena.Editor",
+  "references": ["WormArena"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

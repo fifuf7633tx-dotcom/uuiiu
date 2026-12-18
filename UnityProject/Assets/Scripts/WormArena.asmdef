@@ -1,0 +1,12 @@
+{
+  "name": "WormArena",
+  "rootNamespace": "WormArena",
+  "references": ["Unity.Netcode.Runtime", "Unity.Collections", "UnityEngine.UI"],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

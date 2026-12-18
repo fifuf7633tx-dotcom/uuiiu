@@ -1,0 +1,28 @@
+project_id = "worm-arena-online"
+
+[api]
+port = 54321
+schemas = ["public"]
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = true   # required for Guest login
+site_url = "http://localhost:3000"
+[auth.email]
+enable_signup = true
+enable_confirmations = false       # set true in production
+
+[functions.profile]
+verify_jwt = false   # JWT is verified inside the function (shared util)
+[functions.matchmaking]
+verify_jwt = false   # also called by the dedicated server with x-server-secret
+[functions.rewards]
+verify_jwt = false
+[functions.shop]
+verify_jwt = false
+[functions.leaderboard]
+verify_jwt = false
